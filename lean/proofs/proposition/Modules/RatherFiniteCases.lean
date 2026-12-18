@@ -1,11 +1,22 @@
 import RatherGraphBounds
 
-open Polynomial RatherGraphFormula RatherExpansion RatherChain RatherGraphBounds
+open Polynomial Finset RatherGraphFormula RatherExpansion RatherChain RatherGraphBounds
 
 namespace RatherSolution
 
+private def fastCoeff (p q h k : ℕ) : ℤ :=
+  Nat.fast_choose (A p q h) k +
+    (∑ j ∈ range (low h), ((Nat.fast_choose (M p q h j) k : ℤ) -
+      Nat.fast_choose (L p q h j) k)) +
+    if k=0 then 0 else ∑ j ∈ (range h).filter (fun j => h ≤ 2*j),
+      (B p h j : ℤ) * Nat.fast_choose (E p q h j) (k-1)
+
+private theorem finite_coefficient (p q h k : ℕ) :
+    formulaCoeff p q h k = fastCoeff p q h k := by
+  simp only [formulaCoeff, fastCoeff, Nat.choose_eq_fast_choose]
+
 private def finiteComparison (q h : ℕ) (k : Fin 51) : Prop :=
-  formulaCoeff 2 q h (k.val-1) * formulaCoeff 2 q h (k.val+1) ≤ formulaCoeff 2 q h k.val ^ 2
+  fastCoeff 2 q h (k.val-1) * fastCoeff 2 q h (k.val+1) ≤ fastCoeff 2 q h k.val ^ 2
 
 private instance (q h : ℕ) (k : Fin 51) : Decidable (finiteComparison q h k) := by
   unfold finiteComparison
@@ -46,6 +57,6 @@ theorem strict_unless_small {p q h : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p
   have hhsmall : h = 3 ∨ h = 4 := by omega
   have hlarge := finite_degree_bound hqsmall hhsmall hsource
   have hf := finite_cases hqsmall hhsmall ⟨k, by omega⟩ hk
-  simpa only [finiteComparison, coeff_formula] using hf
+  simpa only [finiteComparison, coeff_formula, finite_coefficient] using hf
 
 end RatherSolution
