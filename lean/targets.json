@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-114529-5E2A-RatherLogConcavityForPrimePowerTimesPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4",
+      "source": {
+        "revision": "7ed18d3622e634604a52c86dafaed7db066f3a9c",
+        "path": "README.md",
+        "sha256": "aea51ede10cf621523fbf9dd132388c86064a70481c126bbccb92a76da4d8ec3",
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, printed p. 13, second question, extending the log-concavity result of Theorem 3.2 to exponents at least three.",
+        "prior_credit": "Bilal Ahmad Rather posed the coefficient question in Remark 3.6 and established the exponent-two case in Theorem 3.2. Theorem 3.4 gives the general polynomial formula. The fixed evidence reviewed for this packet contains no full proof or counterexample for the coefficient question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of primes $p<q$ and every integer $h\\ge 3$, let $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$. Write its independence polynomial as $I(G,X)=\\sum_{k=0}^{d}s_kX^k$, where $d=\\alpha(G)$. Is its coefficient sequence log-concave? In other words, does the following inequality hold at every index $1\\le k<d$?\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+          "title": "Log-concavity of independence polynomials of zero-divisor graphs modulo a prime power times a prime",
+          "value": "The formal statement identifies the exact integer counts and every index at which the inequality must hold for all ordered primes and all exponents at least three. A proof settles the extension, and a counterexample can identify a pair of primes, an exponent and an interior index."
+        },
+        "zh": {
+          "statement": "对任意素数 $p<q$ 和任意整数 $h\\ge 3$，令 $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$。将其独立多项式写成 $I(G,X)=\\sum_{k=0}^{d}s_kX^k$，其中 $d=\\alpha(G)$。其系数序列是否对数凹？也就是说，对每个满足 $1\\le k<d$ 的下标，下式是否成立？\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+          "title": "模数为素数幂与另一素数之积的零因子图的独立多项式系数对数凹性",
+          "value": "形式化陈述明确了应使用的整数计数，并给出对每对有序素数和每个至少为三的指数都须检验的全部内部下标。证明可回答这一推广问题，反例则可给出一对素数、一个指数和一个内部下标。"
+        }
+      }
+    }
+  }
 }
