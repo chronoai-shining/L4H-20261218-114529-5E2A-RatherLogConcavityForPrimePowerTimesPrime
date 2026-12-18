@@ -1,0 +1,165 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of primes $p<q$ and every integer $h\\ge 3$",
+      "id": "ordered-primes-and-exponent-en",
+      "lean_fragment": "  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意素数 $p<q$ 和任意整数 $h\\ge 3$",
+      "id": "ordered-primes-and-exponent-zh",
+      "lean_fragment": "  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $R=\\mathbb{Z}/(p^h q)\\mathbb{Z}$. The vertices of $G=\\Gamma(R)$ are all nonzero residues $u\\in R$ for which there exists a nonzero $v\\in R$ with $uv=0$.",
+      "id": "residue-ring-and-native-vertices-en",
+      "lean_fragment": "abbrev RatherLogConcavityTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherLogConcavityTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherLogConcavityTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\nnoncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $R=\\mathbb{Z}/(p^h q)\\mathbb{Z}$。图 $G=\\Gamma(R)$ 的顶点为所有满足下述条件的非零剩余类 $u\\in R$，即存在非零的 $v\\in R$ 使 $uv=0$。",
+      "id": "residue-ring-and-native-vertices-zh",
+      "lean_fragment": "abbrev RatherLogConcavityTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherLogConcavityTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherLogConcavityTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\nnoncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices are adjacent exactly when their product is zero.",
+      "id": "native-adjacency-en",
+      "lean_fragment": "def RatherLogConcavityTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherLogConcavityTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两个不同的顶点相邻当且仅当它们的乘积为零。",
+      "id": "native-adjacency-zh",
+      "lean_fragment": "def RatherLogConcavityTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherLogConcavityTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$, $s_k$ counts the independent subsets of the full vertex set with $k$ elements, including the empty set when $k=0$.",
+      "id": "all-independent-subsets-en",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $k$，$s_k$ 是全体顶点中大小为 $k$ 的独立子集的数目，其中 $k=0$ 时计入空集。",
+      "id": "all-independent-subsets-zh",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write its independence polynomial as $I(G,X)=\\sum_{k=0}^{d}s_kX^k$, where $d=\\alpha(G)$.",
+      "id": "polynomial-and-degree-en",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "将其独立多项式写成 $I(G,X)=\\sum_{k=0}^{d}s_kX^k$，其中 $d=\\alpha(G)$。",
+      "id": "polynomial-and-degree-zh",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inequality uses the ordinary, unnormalised integer counts.",
+      "id": "raw-integer-coefficients-en",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不等式直接使用未经归一化的整数计数。",
+      "id": "raw-integer-coefficients-zh",
+      "lean_fragment": "noncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, does the following inequality hold at every index $1\\le k<d$?",
+      "id": "every-interior-index-en",
+      "lean_fragment": "      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "也就是说，对每个满足 $1\\le k<d$ 的下标，下式是否成立？",
+      "id": "every-interior-index-zh",
+      "lean_fragment": "      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, does the following inequality hold at every index $1\\le k<d$?\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+      "id": "weak-log-concavity-en",
+      "lean_fragment": "      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "也就是说，对每个满足 $1\\le k<d$ 的下标，下式是否成立？\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+      "id": "weak-log-concavity-zh",
+      "lean_fragment": "      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses the full zero-divisor graph for every ordered prime pair and exponent in the question. Each coefficient counts independent vertex subsets of its size, including the empty subset at size zero. The statement asks for ordinary weak log-concavity of these counts at every interior index.",
+      "credit": "Bilal Ahmad Rather posed the coefficient question in Remark 3.6 on printed page 13 and proved the exponent-two case in Theorem 3.2. His Theorem 3.4 gives a general polynomial formula. The fixed evidence contains no credited complete proof or counterexample for the coefficient extension. https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=12",
+      "motivation": "Rather proved that the independence polynomial is log-concave when the exponent of the smaller prime is two. Remark 3.6 asks whether this holds for every exponent of at least three.",
+      "statement": "For every pair of primes $p<q$ and every integer $h\\ge 3$, let $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$. Write its independence polynomial as $I(G,X)=\\sum_{k=0}^{d}s_kX^k$, where $d=\\alpha(G)$. Is its coefficient sequence log-concave? In other words, does the following inequality hold at every index $1\\le k<d$?\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+      "title": "Log-concavity of independence polynomials of zero-divisor graphs modulo a prime power times a prime"
+    },
+    "zh": {
+      "contribution": "形式化陈述对题意所允许的每一对有序素数及每个指数使用完整的零因子图。各项系数按大小计数独立顶点子集，零阶计数包括空集。命题询问这些计数在每个内部下标上是否都满足普通的非严格对数凹性。",
+      "credit": "Bilal Ahmad Rather 在印刷页第 13 页的注记 3.6 提出系数问题，并在定理 3.2 证明指数为二的情形。定理 3.4 给出多项式的一般公式。给定的固定证据中没有收录该系数推广的完整证明或反例。https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=12",
+      "motivation": "Rather 证明了较小素数的指数为二时独立多项式的对数凹性。注记 3.6 询问这一性质对每个至少为三的指数是否都成立。",
+      "statement": "对任意素数 $p<q$ 和任意整数 $h\\ge 3$，令 $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$。将其独立多项式写成 $I(G,X)=\\sum_{k=0}^{d}s_kX^k$，其中 $d=\\alpha(G)$。其系数序列是否对数凹？也就是说，对每个满足 $1\\le k<d$ 的下标，下式是否成立？\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
+      "title": "模数为素数幂与另一素数之积的零因子图的独立多项式系数对数凹性"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-114529-5E2A-RatherLogConcavityForPrimePowerTimesPrime",
+  "review_scope": {
+    "boundary_cases": "The exponent three is included. The empty set contributes one to the constant coefficient. The first interior comparison uses the constant coefficient and the last uses the leading coefficient. Equality is allowed at every interior comparison.\n\n指数三包含在范围内。空集给常数系数贡献一。第一个内部比较使用常数系数，最后一个内部比较使用首项系数。每个内部比较均允许等号。",
+    "correspondence": {
+      "conclusion": "At each index from one through the degree minus one, the square of the coefficient is at least the product of its two neighbors. Both sides are computed with raw integer counts.\n\n从一到多项式次数减一的每个下标处，该项系数的平方须大于或等于两侧相邻系数的乘积。两侧都直接使用整数计数。",
+      "correspondence": "The frozen files match the bytes retrieved at the specified commit. The two titles, statements and assumption blocks agree with the corrected administrative record. All formula occurrences in the two statements and two assumption blocks render with the pinned KaTeX. In Lean, filtering the powerset by graph independence and adding each retained subset's monomial produces exactly the manuscript's coefficient sequence. The largest independent subset gives a positive leading coefficient and all smaller sizes occur.\n\n冻结文件与指定提交读取到的字节一致。两种语言的题名、题面和假设均与校正后的管理记录一致。两份题面和两份假设中出现的所有公式均通过固定版本的 KaTeX 渲染。Lean 按图独立性筛选幂集并累加所保留子集的单项式，所得系数序列与稿件一致。最大独立子集使首项系数为正，每种较小的大小也都有子集。",
+      "definitions": "Each nonzero residue with a nonzero annihilator is a separate vertex. Distinct vertices are adjacent exactly when their product is zero. The polynomial has one monomial of unit coefficient per independent vertex subset, with degree given by the subset's size. https://arxiv.org/pdf/2606.04789v2#page=2 https://arxiv.org/pdf/2606.04789v2#page=3\n\n每个有非零零化元的非零剩余类都是独立的顶点对象。两个不同的顶点恰在其乘积为零时相邻。每个独立顶点子集贡献一个系数为一的单项式，其次数是该子集的大小。https://arxiv.org/pdf/2606.04789v2#page=2 https://arxiv.org/pdf/2606.04789v2#page=3",
+      "hypotheses": "Both localized statements and the Lean definition quantify over every pair of primes in increasing order and every integer exponent of at least three. These permitted exponents are all natural numbers. Primality supplies the nonzero modulus.\n\n两种语言的题面及 Lean 定义都对每一对按递增顺序排列的素数及每个至少为三的整数指数全称量化。所允许的指数均为自然数。模数的非零性由素性推出。",
+      "reviewer": "site-review-k7IdsdnUyK_6pOr1QYDCPXMAUWop3C9hvImOddnCVJQ",
+      "scope": "The registered open question is the coefficient extension for all permitted exponents. Theorem 3.4 gives the polynomial formula. The credited Trureturing theorem for the first question in Remark 3.6 bounds complex roots. The supplied fixed evidence credits Rather for posing the coefficient question and provides no complete answer to it. https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=12 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110\n\n登记的开放问题是对所有允许指数的系数推广。定理 3.4 给出独立多项式公式。注记 3.6 第一问中得到署名的 Trureturing 定理给出复根的界。所给固定证据将系数问题的提出归功于 Rather，未收录该问题的完整解答。https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=12 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110",
+      "source_statement": "Remark 3.6 on printed page 13 leaves the coefficient extension of Theorem 3.2 open in the cited revision. Theorem 3.2 covers exponent two for the same order of the primes. Equation (1.1) defines the requested weak inequality at each interior coefficient index. https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=1\n\n印刷页第 13 页的注记 3.6 在所引版本中留下定理 3.2 的系数推广问题。定理 3.2 沿用同样的素数顺序并处理指数为二的情形。式 (1.1) 定义每个内部下标所需的非严格不等式。https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=1"
+    },
+    "dependencies": "Target.lean imports Mathlib for finite residue rings, simple graphs, finite subsets and integer polynomials. The explicit finite subset type is preserved through filtering and summation. Conversion to a set occurs in the independence test, and the monomial exponent comes from the original finite subset. The review verifies source correspondence by inspection. Elaboration and official admission are CI checks.\n\nTarget.lean 导入 Mathlib，使用有限剩余类环、简单图、有限子集和整数多项式。筛选和求和始终使用显式的有限子集类型。独立性判断时转为集合，单项式指数来自原有限子集。此次通过读源码核对对应关系。展开及正式准入由持续集成检查。",
+    "domains": "The primes and exponents in Lean are natural numbers, vertices are actual residue classes, and the polynomial coefficients are integers. The coefficient index is a natural number.\n\nLean 中的素数及指数为自然数，顶点为实际剩余类，独立多项式的系数为整数。系数下标取自然数。",
+    "nonvacuity": "For the smallest ordered prime pair and exponent three the modulus is twenty-four, with the residues two and ten forming an independent pair. Both are annihilated by twelve and their product is twenty modulo twenty-four. In general the smaller prime and twice that prime give two distinct nonzero vertices. The modulus divided by the smaller prime annihilates both, and the larger prime is odd and divides neither residue nor their product. The degree is therefore at least two in every admitted instance.\n\n最小的有序素数对及指数三给出模二十四，其中剩余类二和十组成独立的顶点对。十二同时零化这两个顶点，它们的乘积模二十四为二十。一般情况下，较小素数及其两倍给出两个不同的非零顶点。模数除以较小素数所得的剩余类同时零化两者，较大素数为奇数，既不整除这两个代表元，也不整除其乘积。因此每个允许实例中的多项式次数至少为二。",
+    "preparer": "site-publication-111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
+    "reviewer": "site-review-k7IdsdnUyK_6pOr1QYDCPXMAUWop3C9hvImOddnCVJQ",
+    "source_sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0",
+    "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, printed p. 13, second question, extending the log-concavity result of Theorem 3.2 to exponents at least three.",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed the coefficient question in Remark 3.6 and established the exponent-two case in Theorem 3.2. Theorem 3.4 gives the general polynomial formula. The fixed evidence reviewed for this packet contains no full proof or counterexample for the coefficient question.",
+    "revision": "111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
+    "sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0"
+  },
+  "source_digest": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0",
+  "sources": {
+    "README.md": {
+      "sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev RatherLogConcavityTarget.Vertex (R : Type*) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\ndef RatherLogConcavityTarget.graph (R : Type*) [CommRing R] :\n    SimpleGraph (RatherLogConcavityTarget.Vertex R) where\n  Adj u v := u ≠ v ∧ u.1 * v.1 = 0\n  symm := ⟨by\n    rintro u v ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by intro u h; exact h.1 rfl⟩\n\nnoncomputable def RatherLogConcavityTarget.graphPolynomial (n : ℕ) [NeZero n] :\n    Polynomial ℤ := by\n  classical\n  letI : Fintype (RatherLogConcavityTarget.Vertex (ZMod n)) := Fintype.ofFinite _\n  let subsets : Finset (Finset (RatherLogConcavityTarget.Vertex (ZMod n))) := (Finset.univ : Finset (RatherLogConcavityTarget.Vertex (ZMod n))).powerset.filter\n    (fun (S : Finset (RatherLogConcavityTarget.Vertex (ZMod n))) => (RatherLogConcavityTarget.graph (ZMod n)).IsIndepSet (S : Set _))\n  exact Finset.sum subsets (fun S => (Polynomial.X : Polynomial ℤ) ^ Finset.card S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p q h : ℕ) (hp : p.Prime) (hq : q.Prime),\n    p < q → 3 ≤ h →\n      letI : NeZero (p ^ h * q) :=\n        ⟨Nat.mul_ne_zero (pow_ne_zero _ hp.ne_zero) hq.ne_zero⟩\n      let P := RatherLogConcavityTarget.graphPolynomial (p ^ h * q)\n      ∀ k : ℕ, 1 ≤ k → k < P.natDegree →\n        P.coeff (k - 1) * P.coeff (k + 1) ≤ (P.coeff k) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4"
+  },
+  "target_id": "proposition"
+}

@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4",
-      "source": {
-        "revision": "111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
-        "path": "README.md",
-        "sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0",
-        "authors": [
-          "Bilal Ahmad Rather"
-        ],
-        "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, printed p. 13, second question, extending the log-concavity result of Theorem 3.2 to exponents at least three.",
-        "prior_credit": "Bilal Ahmad Rather posed the coefficient question in Remark 3.6 and established the exponent-two case in Theorem 3.2. Theorem 3.4 gives the general polynomial formula. The fixed evidence reviewed for this packet contains no full proof or counterexample for the coefficient question."
-      },
       "reading": {
         "en": {
           "statement": "For every pair of primes $p<q$ and every integer $h\\ge 3$, let $G=\\Gamma(\\mathbb{Z}/(p^h q)\\mathbb{Z})$. Write its independence polynomial as $I(G,X)=\\sum_{k=0}^{d}s_kX^k$, where $d=\\alpha(G)$. Is its coefficient sequence log-concave? In other words, does the following inequality hold at every index $1\\le k<d$?\n$$\ns_k^2 \\ge s_{k-1}\\,s_{k+1}\n$$",
@@ -35,7 +23,43 @@
           "title": "模数为素数幂与另一素数之积的零因子图的独立多项式系数对数凹性",
           "value": "形式化陈述明确了应使用的整数计数，并给出对每对有序素数和每个至少为三的指数都须检验的全部内部下标。证明可回答这一推广问题，反例则可给出一对素数、一个指数和一个内部下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The exponent three is included. The empty set contributes one to the constant coefficient. The first interior comparison uses the constant coefficient and the last uses the leading coefficient. Equality is allowed at every interior comparison.\n\n指数三包含在范围内。空集给常数系数贡献一。第一个内部比较使用常数系数，最后一个内部比较使用首项系数。每个内部比较均允许等号。",
+        "correspondence": {
+          "conclusion": "At each index from one through the degree minus one, the square of the coefficient is at least the product of its two neighbors. Both sides are computed with raw integer counts.\n\n从一到多项式次数减一的每个下标处，该项系数的平方须大于或等于两侧相邻系数的乘积。两侧都直接使用整数计数。",
+          "correspondence": "The frozen files match the bytes retrieved at the specified commit. The two titles, statements and assumption blocks agree with the corrected administrative record. All formula occurrences in the two statements and two assumption blocks render with the pinned KaTeX. In Lean, filtering the powerset by graph independence and adding each retained subset's monomial produces exactly the manuscript's coefficient sequence. The largest independent subset gives a positive leading coefficient and all smaller sizes occur.\n\n冻结文件与指定提交读取到的字节一致。两种语言的题名、题面和假设均与校正后的管理记录一致。两份题面和两份假设中出现的所有公式均通过固定版本的 KaTeX 渲染。Lean 按图独立性筛选幂集并累加所保留子集的单项式，所得系数序列与稿件一致。最大独立子集使首项系数为正，每种较小的大小也都有子集。",
+          "definitions": "Each nonzero residue with a nonzero annihilator is a separate vertex. Distinct vertices are adjacent exactly when their product is zero. The polynomial has one monomial of unit coefficient per independent vertex subset, with degree given by the subset's size. https://arxiv.org/pdf/2606.04789v2#page=2 https://arxiv.org/pdf/2606.04789v2#page=3\n\n每个有非零零化元的非零剩余类都是独立的顶点对象。两个不同的顶点恰在其乘积为零时相邻。每个独立顶点子集贡献一个系数为一的单项式，其次数是该子集的大小。https://arxiv.org/pdf/2606.04789v2#page=2 https://arxiv.org/pdf/2606.04789v2#page=3",
+          "hypotheses": "Both localized statements and the Lean definition quantify over every pair of primes in increasing order and every integer exponent of at least three. These permitted exponents are all natural numbers. Primality supplies the nonzero modulus.\n\n两种语言的题面及 Lean 定义都对每一对按递增顺序排列的素数及每个至少为三的整数指数全称量化。所允许的指数均为自然数。模数的非零性由素性推出。",
+          "reviewer": "site-review-k7IdsdnUyK_6pOr1QYDCPXMAUWop3C9hvImOddnCVJQ",
+          "scope": "The registered open question is the coefficient extension for all permitted exponents. Theorem 3.4 gives the polynomial formula. The credited Trureturing theorem for the first question in Remark 3.6 bounds complex roots. The supplied fixed evidence credits Rather for posing the coefficient question and provides no complete answer to it. https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=12 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110\n\n登记的开放问题是对所有允许指数的系数推广。定理 3.4 给出独立多项式公式。注记 3.6 第一问中得到署名的 Trureturing 定理给出复根的界。所给固定证据将系数问题的提出归功于 Rather，未收录该问题的完整解答。https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=12 https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherAnnulus.lean#L98-L110",
+          "source_statement": "Remark 3.6 on printed page 13 leaves the coefficient extension of Theorem 3.2 open in the cited revision. Theorem 3.2 covers exponent two for the same order of the primes. Equation (1.1) defines the requested weak inequality at each interior coefficient index. https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=1\n\n印刷页第 13 页的注记 3.6 在所引版本中留下定理 3.2 的系数推广问题。定理 3.2 沿用同样的素数顺序并处理指数为二的情形。式 (1.1) 定义每个内部下标所需的非严格不等式。https://arxiv.org/pdf/2606.04789v2#page=13 https://arxiv.org/pdf/2606.04789v2#page=9 https://arxiv.org/pdf/2606.04789v2#page=1"
+        },
+        "dependencies": "Target.lean imports Mathlib for finite residue rings, simple graphs, finite subsets and integer polynomials. The explicit finite subset type is preserved through filtering and summation. Conversion to a set occurs in the independence test, and the monomial exponent comes from the original finite subset. The review verifies source correspondence by inspection. Elaboration and official admission are CI checks.\n\nTarget.lean 导入 Mathlib，使用有限剩余类环、简单图、有限子集和整数多项式。筛选和求和始终使用显式的有限子集类型。独立性判断时转为集合，单项式指数来自原有限子集。此次通过读源码核对对应关系。展开及正式准入由持续集成检查。",
+        "domains": "The primes and exponents in Lean are natural numbers, vertices are actual residue classes, and the polynomial coefficients are integers. The coefficient index is a natural number.\n\nLean 中的素数及指数为自然数，顶点为实际剩余类，独立多项式的系数为整数。系数下标取自然数。",
+        "evidence": {
+          "audit_sha256": "0cd8f7f81e5afa9d0cc2a04026353967eb77ba17faa95142f85b5697ec242dd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fb75e07c5ab22051f5822491c0f6a20951a266553aa89f41443df3cebe3c857"
+        },
+        "nonvacuity": "For the smallest ordered prime pair and exponent three the modulus is twenty-four, with the residues two and ten forming an independent pair. Both are annihilated by twelve and their product is twenty modulo twenty-four. In general the smaller prime and twice that prime give two distinct nonzero vertices. The modulus divided by the smaller prime annihilates both, and the larger prime is odd and divides neither residue nor their product. The degree is therefore at least two in every admitted instance.\n\n最小的有序素数对及指数三给出模二十四，其中剩余类二和十组成独立的顶点对。十二同时零化这两个顶点，它们的乘积模二十四为二十。一般情况下，较小素数及其两倍给出两个不同的非零顶点。模数除以较小素数所得的剩余类同时零化两者，较大素数为奇数，既不整除这两个代表元，也不整除其乘积。因此每个允许实例中的多项式次数至少为二。",
+        "preparer": "site-publication-111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
+        "reviewer": "site-review-k7IdsdnUyK_6pOr1QYDCPXMAUWop3C9hvImOddnCVJQ",
+        "source_sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0",
+        "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4"
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2606.04789v2, Section 3, Remark 3.6, printed p. 13, second question, extending the log-concavity result of Theorem 3.2 to exponents at least three.",
+        "path": "README.md",
+        "prior_credit": "Bilal Ahmad Rather posed the coefficient question in Remark 3.6 and established the exponent-two case in Theorem 3.2. Theorem 3.4 gives the general polynomial formula. The fixed evidence reviewed for this packet contains no full proof or counterexample for the coefficient question.",
+        "revision": "111d04d1bef68a9b1cf0ee508cf8bb330abb1426",
+        "sha256": "0da6a2755b1d02cefa1480168ce4b77fec116874a993202e1977b2f0755ca5d0"
+      },
+      "state": "ready",
+      "target_digest": "ecc2936190a78b8b45e9a0e3d14dabeee4b6b8289b243003e0fe09549a6464a4"
     }
   }
 }
